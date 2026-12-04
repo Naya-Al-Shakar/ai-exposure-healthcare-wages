@@ -1,0 +1,15 @@
+﻿variable,type,unit,description,source
+soc_code,text,SOC 2018,Occupation code used by BLS in May 2025 (one row = one detailed occupation),BLS OEWS May 2025
+soc_code_2010,text,SOC 2010,Code used to find the AIOE score (same as soc_code except for 11 renamed occupations),BLS SOC 2010-2018 crosswalk (typed by hand in cleaning.ipynb)
+title,text,,Occupation title,BLS OEWS May 2025
+group,text (factor in R),,Practitioners = SOC 29 Healthcare Practitioners and Technical; Support = SOC 31 Healthcare Support,Created from soc_code
+support,integer (0/1),,"Dummy variable: 1 if Support (SOC 31), and 0 if Practitioners (SOC 29)",Created from soc_code
+employment,integer ,number of jobs,Total national employment in May 2025 (TOT_EMP),BLS OEWS May 2025
+mean_wage,integer,US dollars per year (nominal),Mean annual wage in May 2025 (A_MEAN),BLS OEWS May 2025
+wage_k,numeric,thousands of US dollars per year,mean_wage / 1000 (outcome 1: wages),Created 
+aioe,numeric,standardized score (mean 0 and sd 1 across all 774 US occupations),"AI Occupational Exposure: how much the abilities used in an occupation overlap with abilities that AI applications can perform. Higher = more exposed. Fixed index, not a measure of AI adoption",Felten Raj and Seamans (2021) Data Appendix A
+education,text,,"Typical education needed to enter the occupation (6 BLS levels, from 'High school diploma or equivalent' to 'Doctoral or professional degree')","BLS Employment Projections 2025, Table 1.2 (bls.gov/emp/tables/education-and-training-by-occupation.htm)"
+edu_years,integer,approximate years of schooling,"education converted to years: 12 = high school, 13 = postsecondary nondegree award, 14 = associate's, 16 = bachelor's, 18 = master's, 20 = doctoral or professional (control variable in models 4 and E3)",Created in cleaning.ipynb
+log_emp (created in R),numeric,log of number of jobs,"log(employment), outcome 2: employment (used because employment ranges from 870 to 3.4 million)",Created in analysis.R
+edu_level (created in R),factor,,"edu_years as a factor with short labels (High school, Postsec. Award, Associate, Bachelor, Master, Doctoral/prof.), used for tables and Figure 4",Created in analysis.R
+log_wage (created in R),numeric,log of US dollars,"log(mean_wage), outcome of the log-wage robustness models (model2_log, model4_log)",Created in analysis.R

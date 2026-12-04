@@ -1,0 +1,67 @@
+soc_code,soc_code_2010,title,group,support,employment,mean_wage,wage_k,aioe,education,edu_years
+29-1011,29-1011,Chiropractors,Practitioners,0,39630,90520,90.52,-0.1912,Doctoral or professional degree,20
+29-1021,29-1021,"Dentists, General",Practitioners,0,124390,191350,191.35,-0.1813,Doctoral or professional degree,20
+29-1022,29-1022,Oral and Maxillofacial Surgeons,Practitioners,0,4910,346490,346.49,-0.239,Doctoral or professional degree,20
+29-1023,29-1023,Orthodontists,Practitioners,0,6210,259400,259.4,0.1617,Doctoral or professional degree,20
+29-1024,29-1024,Prosthodontists,Practitioners,0,870,268630,268.63,-0.1561,Doctoral or professional degree,20
+29-1031,29-1031,Dietitians and Nutritionists,Practitioners,0,77570,77130,77.13,1.3428,Bachelor's degree,16
+29-1041,29-1041,Optometrists,Practitioners,0,42790,141550,141.55,0.504,Doctoral or professional degree,20
+29-1051,29-1051,Pharmacists,Practitioners,0,321970,140920,140.92,0.6059,Doctoral or professional degree,20
+29-1071,29-1071,Physician Assistants,Practitioners,0,162150,141280,141.28,0.1059,Master's degree,18
+29-1081,29-1081,Podiatrists,Practitioners,0,9680,175480,175.48,0.6279,Doctoral or professional degree,20
+29-1122,29-1122,Occupational Therapists,Practitioners,0,162450,101280,101.28,0.1152,Master's degree,18
+29-1123,29-1123,Physical Therapists,Practitioners,0,267330,105280,105.28,-0.3582,Doctoral or professional degree,20
+29-1124,29-1124,Radiation Therapists,Practitioners,0,17070,114990,114.99,-0.2189,Associate's degree,14
+29-1125,29-1125,Recreational Therapists,Practitioners,0,14930,67630,67.63,0.219,Bachelor's degree,16
+29-1126,29-1126,Respiratory Therapists,Practitioners,0,139790,87300,87.3,-0.1881,Associate's degree,14
+29-1127,29-1127,Speech-Language Pathologists,Practitioners,0,183390,98170,98.17,1.1463,Master's degree,18
+29-1128,29-1128,Exercise Physiologists,Practitioners,0,8560,60940,60.94,-0.0332,Bachelor's degree,16
+29-1131,29-1131,Veterinarians,Practitioners,0,83900,142680,142.68,-0.075,Doctoral or professional degree,20
+29-1141,29-1141,Registered Nurses,Practitioners,0,3379720,101420,101.42,0.2294,Bachelor's degree,16
+29-1151,29-1151,Nurse Anesthetists,Practitioners,0,51840,248320,248.32,0.2413,Master's degree,18
+29-1161,29-1161,Nurse Midwives,Practitioners,0,7920,136980,136.98,0.1966,Master's degree,18
+29-1171,29-1171,Nurse Practitioners,Practitioners,0,323040,137300,137.3,0.1901,Master's degree,18
+29-1181,29-1181,Audiologists,Practitioners,0,13660,97740,97.74,0.6329,Doctoral or professional degree,20
+29-1211,29-1061,Anesthesiologists,Practitioners,0,38760,360570,360.57,0.235,Doctoral or professional degree,20
+29-1215,29-1062,Family Medicine Physicians,Practitioners,0,107510,255820,255.82,1.0319,Doctoral or professional degree,20
+29-1216,29-1063,General Internal Medicine Physicians,Practitioners,0,67150,267200,267.2,1.0462,Doctoral or professional degree,20
+29-1218,29-1064,Obstetricians and Gynecologists,Practitioners,0,21260,279040,279.04,0.2803,Doctoral or professional degree,20
+29-1221,29-1065,"Pediatricians, General",Practitioners,0,39390,212110,212.11,1.1261,Doctoral or professional degree,20
+29-1223,29-1066,Psychiatrists,Practitioners,0,27980,269940,269.94,1.2808,Doctoral or professional degree,20
+29-1292,29-2021,Dental Hygienists,Practitioners,0,222740,98990,98.99,-0.4165,Associate's degree,14
+29-2031,29-2031,Cardiovascular Technologists and Technicians,Practitioners,0,62960,76940,76.94,-0.091,Associate's degree,14
+29-2032,29-2032,Diagnostic Medical Sonographers,Practitioners,0,90160,97240,97.24,-0.2641,Associate's degree,14
+29-2033,29-2033,Nuclear Medicine Technologists,Practitioners,0,17080,105160,105.16,0.0855,Associate's degree,14
+29-2034,29-2034,Radiologic Technologists and Technicians,Practitioners,0,230490,83840,83.84,-0.5559,Associate's degree,14
+29-2035,29-2035,Magnetic Resonance Imaging Technologists,Practitioners,0,43390,96120,96.12,-0.0728,Associate's degree,14
+29-2051,29-2051,Dietetic Technicians,Practitioners,0,31560,40630,40.63,-0.126,Associate's degree,14
+29-2052,29-2052,Pharmacy Technicians,Practitioners,0,471680,46620,46.62,0.007,High school diploma or equivalent,12
+29-2053,29-2053,Psychiatric Technicians,Practitioners,0,156960,46610,46.61,-0.2203,Postsecondary nondegree award,13
+29-2055,29-2055,Surgical Technologists,Practitioners,0,117460,68710,68.71,-0.483,Postsecondary nondegree award,13
+29-2056,29-2056,Veterinary Technologists and Technicians,Practitioners,0,129140,49120,49.12,-0.3623,Associate's degree,14
+29-2057,29-2057,Ophthalmic Medical Technicians,Practitioners,0,71010,47060,47.06,0.0787,Postsecondary nondegree award,13
+29-2061,29-2061,Licensed Practical and Licensed Vocational Nurses,Practitioners,0,648410,67050,67.05,-0.5137,Postsecondary nondegree award,13
+29-2072,29-2071,Medical Records Specialists,Practitioners,0,194720,56790,56.79,0.5739,Postsecondary nondegree award,13
+29-2081,29-2081,"Opticians, Dispensing",Practitioners,0,73530,51770,51.77,0.1014,High school diploma or equivalent,12
+29-2091,29-2091,Orthotists and Prosthetists,Practitioners,0,9390,83740,83.74,0.0666,Master's degree,18
+29-2092,29-2092,Hearing Aid Specialists,Practitioners,0,11270,66370,66.37,0.5649,High school diploma or equivalent,12
+29-2099,29-2099,"Health Technologists and Technicians, All Other",Practitioners,0,182610,58710,58.71,-0.2839,Postsecondary nondegree award,13
+29-9091,29-9091,Athletic Trainers,Practitioners,0,30500,66620,66.62,-0.3311,Master's degree,18
+29-9092,29-9092,Genetic Counselors,Practitioners,0,3740,104620,104.62,1.5277,Master's degree,18
+29-9099,29-9099,"Healthcare Practitioners and Technical Workers, All Other",Practitioners,0,35010,76720,76.72,0.2296,Postsecondary nondegree award,13
+31-1131,31-1014,Nursing Assistants,Support,1,1448910,42700,42.7,-0.904,Postsecondary nondegree award,13
+31-1132,31-1015,Orderlies,Support,1,52440,40660,40.66,-1.6792,High school diploma or equivalent,12
+31-1133,31-1013,Psychiatric Aides,Support,1,35520,45690,45.69,-0.4966,High school diploma or equivalent,12
+31-2011,31-2011,Occupational Therapy Assistants,Support,1,51290,70710,70.71,-0.3154,Associate's degree,14
+31-2012,31-2012,Occupational Therapy Aides,Support,1,4310,44110,44.11,-0.7734,High school diploma or equivalent,12
+31-2021,31-2021,Physical Therapist Assistants,Support,1,112430,68730,68.73,-0.5309,Associate's degree,14
+31-2022,31-2022,Physical Therapist Aides,Support,1,48150,36430,36.43,-0.8823,High school diploma or equivalent,12
+31-9011,31-9011,Massage Therapists,Support,1,98790,63830,63.83,-1.4102,Postsecondary nondegree award,13
+31-9091,31-9091,Dental Assistants,Support,1,387790,50200,50.2,-0.5269,Postsecondary nondegree award,13
+31-9092,31-9092,Medical Assistants,Support,1,817870,46120,46.12,0.1498,Postsecondary nondegree award,13
+31-9093,31-9093,Medical Equipment Preparers,Support,1,77420,50510,50.51,-0.7309,High school diploma or equivalent,12
+31-9094,31-9094,Medical Transcriptionists,Support,1,41550,41710,41.71,1.0626,Postsecondary nondegree award,13
+31-9095,31-9095,Pharmacy Aides,Support,1,39530,40450,40.45,-0.1553,High school diploma or equivalent,12
+31-9096,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,Support,1,126580,40340,40.34,-0.7736,High school diploma or equivalent,12
+31-9097,31-9097,Phlebotomists,Support,1,143540,45520,45.52,-0.2778,Postsecondary nondegree award,13
+31-9099,31-9099,"Healthcare Support Workers, All Other",Support,1,109740,50810,50.81,0.166,High school diploma or equivalent,12

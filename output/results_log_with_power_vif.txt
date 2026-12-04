@@ -1,0 +1,1274 @@
+
+> data = read.csv("data/healthcare_ai.csv")
+
+> str(data)
+'data.frame':	66 obs. of  11 variables:
+ $ soc_code     : chr  "29-1011" "29-1021" "29-1022" "29-1023" ...
+ $ soc_code_2010: chr  "29-1011" "29-1021" "29-1022" "29-1023" ...
+ $ title        : chr  "Chiropractors" "Dentists, General" "Oral and Maxillofacial Surgeons" "Orthodontists" ...
+ $ group        : chr  "Practitioners" "Practitioners" "Practitioners" "Practitioners" ...
+ $ support      : int  0 0 0 0 0 0 0 0 0 0 ...
+ $ employment   : int  39630 124390 4910 6210 870 77570 42790 321970 162150 9680 ...
+ $ mean_wage    : int  90520 191350 346490 259400 268630 77130 141550 140920 141280 175480 ...
+ $ wage_k       : num  90.5 191.3 346.5 259.4 268.6 ...
+ $ aioe         : num  -0.191 -0.181 -0.239 0.162 -0.156 ...
+ $ education    : chr  "Doctoral or professional degree" "Doctoral or professional degree" "Doctoral or professional degree" "Doctoral or professional degree" ...
+ $ edu_years    : int  20 20 20 20 20 16 20 20 18 20 ...
+
+> n = nrow(data)
+
+> n
+[1] 66
+
+> library(lmtest)
+Loading required package: zoo
+
+Attaching package: 'zoo'
+
+The following objects are masked from 'package:base':
+
+    as.Date, as.Date.numeric
+
+
+> data$log_emp = log(data$employment)
+
+> data$group = factor(data$group)
+
+> data$group
+ [1] Practitioners Practitioners Practitioners Practitioners Practitioners
+ [6] Practitioners Practitioners Practitioners Practitioners Practitioners
+[11] Practitioners Practitioners Practitioners Practitioners Practitioners
+[16] Practitioners Practitioners Practitioners Practitioners Practitioners
+[21] Practitioners Practitioners Practitioners Practitioners Practitioners
+[26] Practitioners Practitioners Practitioners Practitioners Practitioners
+[31] Practitioners Practitioners Practitioners Practitioners Practitioners
+[36] Practitioners Practitioners Practitioners Practitioners Practitioners
+[41] Practitioners Practitioners Practitioners Practitioners Practitioners
+[46] Practitioners Practitioners Practitioners Practitioners Practitioners
+[51] Support       Support       Support       Support       Support      
+[56] Support       Support       Support       Support       Support      
+[61] Support       Support       Support       Support       Support      
+[66] Support      
+Levels: Practitioners Support
+
+> data$edu_level = factor(data$edu_years, levels = c(12, 
++     13, 14, 16, 18, 20), labels = c("High school", "Postsec. award", 
++     "Associate", "Bachelor", "Master", "Doctoral/prof."))
+
+> table(data$edu_level)
+
+   High school Postsec. award      Associate       Bachelor         Master 
+            11             13             12              4              9 
+Doctoral/prof. 
+            17 
+
+> summary(data$wage_k)
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  36.43   50.59   80.44  109.78  137.22  360.57 
+
+> mean(data$wage_k)
+[1] 109.7789
+
+> median(data$wage_k)
+[1] 80.435
+
+> sd(data$wage_k)
+[1] 80.53153
+
+> range(data$wage_k)
+[1]  36.43 360.57
+
+> summary(data$aioe)
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-1.67920 -0.32717 -0.05300  0.01689  0.23365  1.52770 
+
+> mean(data$aioe)
+[1] 0.01689242
+
+> median(data$aioe)
+[1] -0.053
+
+> sd(data$aioe)
+[1] 0.62268
+
+> range(data$aioe)
+[1] -1.6792  1.5277
+
+> summary(data$employment)
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    870   30765   69080  184477  153605 3379720 
+
+> mean(data$employment)
+[1] 184477.1
+
+> median(data$employment)
+[1] 69080
+
+> sd(data$employment)
+[1] 456168.1
+
+> range(data$employment)
+[1]     870 3379720
+
+> sum(data$employment)
+[1] 12175490
+
+> mean_wage_group = tapply(data$wage_k, data$group, 
++     mean)
+
+> mean_wage_group
+Practitioners       Support 
+     129.3378       48.6575 
+
+> median_wage_group = tapply(data$wage_k, data$group, 
++     median)
+
+> median_wage_group
+Practitioners       Support 
+       98.580        45.605 
+
+> sd_wage_group = tapply(data$wage_k, data$group, sd)
+
+> sd_wage_group
+Practitioners       Support 
+     83.42614      10.35828 
+
+> n_group = tapply(data$wage_k, data$group, length)
+
+> n_group
+Practitioners       Support 
+           50            16 
+
+> mean_aioe_group = tapply(data$aioe, data$group, mean)
+
+> mean_aioe_group
+Practitioners       Support 
+    0.1838600    -0.5048812 
+
+> median_aioe_group = tapply(data$aioe, data$group, 
++     median)
+
+> median_aioe_group
+Practitioners       Support 
+      0.09345      -0.52890 
+
+> sd_aioe_group = tapply(data$aioe, data$group, sd)
+
+> sd_aioe_group
+Practitioners       Support 
+    0.5192272     0.6451024 
+
+> mean_employment_group = tapply(data$employment, data$group, 
++     mean)
+
+> mean_employment_group
+Practitioners       Support 
+     171592.6      224741.2 
+
+> median_employment_group = tapply(data$employment, 
++     data$group, median)
+
+> median_employment_group
+Practitioners       Support 
+        65055         88105 
+
+> sd_employment_group = tapply(data$employment, data$group, 
++     sd)
+
+> sd_employment_group
+Practitioners       Support 
+     480045.5      382955.7 
+
+> employment_group = tapply(data$employment, data$group, 
++     sum)
+
+> employment_group
+Practitioners       Support 
+      8579630       3595860 
+
+> employment_group/sum(data$employment) * 100
+Practitioners       Support 
+      70.4664       29.5336 
+
+> n_edu = tapply(data$wage_k, data$edu_level, length)
+
+> n_edu
+   High school Postsec. award      Associate       Bachelor         Master 
+            11             13             12              4              9 
+Doctoral/prof. 
+            17 
+
+> mean_wage_edu = tapply(data$wage_k, data$edu_level, 
++     mean)
+
+> mean_wage_edu
+   High school Postsec. award      Associate       Bachelor         Master 
+      46.70545       54.74846       82.48083       76.78000      124.25667 
+Doctoral/prof. 
+     212.04235 
+
+> mean_aioe_edu = tapply(data$aioe, data$edu_level, 
++     mean)
+
+> mean_aioe_edu
+   High school Postsec. award      Associate       Bachelor         Master 
+    -0.4229091     -0.1942462     -0.2547000      0.4395000      0.3620667 
+Doctoral/prof. 
+     0.3724647 
+
+> employment_edu = tapply(data$employment, data$edu_level, 
++     sum)
+
+> employment_edu
+   High school Postsec. award      Associate       Bachelor         Master 
+       1050170        4344630        1148100        3480780         934420 
+Doctoral/prof. 
+       1217390 
+
+> pct_gap = (mean_wage_group[1] - mean_wage_group[2])/mean_wage_group[2] * 
++     100
+
+> pct_gap
+Practitioners 
+     165.8127 
+
+> data$title[which.max(data$wage_k)]
+[1] "Anesthesiologists"
+
+> data$title[which.min(data$wage_k)]
+[1] "Physical Therapist Aides"
+
+> data$title[which.max(data$aioe)]
+[1] "Genetic Counselors"
+
+> data$title[which.min(data$aioe)]
+[1] "Orderlies"
+
+> data$title[which.max(data$employment)]
+[1] "Registered Nurses"
+
+> data$title[which.min(data$employment)]
+[1] "Prosthodontists"
+
+> png("figures/fig1_scatter_aioe_wage.png", width = 800, 
++     height = 600)
+
+> plot(data$aioe, data$wage_k, main = "AI exposure and mean annual wage, US healthcare occupations May 2025", 
++     xlab = "AI Occupational Exposure (AIOE, standardized score)", 
++     ylab = "Mean annual wage (thousands of US dollars)", col = ifelse(data$support == 
++         1, "red", "blue"), pch = 19)
+
+> abline(lm(wage_k ~ aioe, data = data))
+
+> legend("topleft", legend = c("Practitioners (SOC 29)", 
++     "Support (SOC 31)"), col = c("blue", "red"), pch = 19)
+
+> dev.off()
+null device 
+          1 
+
+> png("figures/fig2_box_wage_group.png", width = 800, 
++     height = 600)
+
+> plot(data$group, data$wage_k, main = "Mean annual wage by occupation group May 2025", 
++     xlab = "Occupation group", ylab = "Mean annual wage (in thousands of US dollars)")
+
+> points(1:2, mean_wage_group, pch = "*", cex = 2)
+
+> abline(h = mean(data$wage_k), col = "red")
+
+> dev.off()
+null device 
+          1 
+
+> png("figures/fig3_box_aioe_group.png", width = 800, 
++     height = 600)
+
+> plot(data$group, data$aioe, main = "AI Exposure (AIOE) by occupation group", 
++     xlab = "Occupation group", ylab = "AIOE (standardized score)")
+
+> points(1:2, mean_aioe_group, pch = "*", cex = 2)
+
+> abline(h = mean(data$aioe), col = "red")
+
+> dev.off()
+null device 
+          1 
+
+> png("figures/fig4_box_aioe_education.png", width = 900, 
++     height = 600)
+
+> plot(data$edu_level, data$aioe, main = "AI Exposure (AIOE) by typical entry level education, 66 healthcare occupations", 
++     xlab = "Typical education needed for entry (BLS 2025)", ylab = "AIOE (standardized scores)")
+
+> points(1:6, mean_aioe_edu, pch = "*", cex = 2)
+
+> abline(h = mean(data$aioe), col = "red")
+
+> dev.off()
+null device 
+          1 
+
+> png("figures/figA1_hist_wages.png", width = 800, height = 600)
+
+> hist(data$wage_k, breaks = 15, main = "Distribution of mean annual wages, 66 healthcare occupations May 2025", 
++     xlab = "Mean annual wage (thousands of US dollars)", ylab = "Number of occupations")
+
+> dev.off()
+null device 
+          1 
+
+> png("figures/fig5_scatter_aioe_employment.png", width = 800, 
++     height = 600)
+
+> plot(data$aioe, data$log_emp, main = "AI exposure and employment, US healthcare occupations May 2025", 
++     xlab = "AI Occupational Exposure (AIOE, standardized scores)", 
++     ylab = "Employment (log of number of jobs)", col = ifelse(data$support == 
++         1, "red", "blue"), pch = 19)
+
+> abline(lm(log_emp ~ aioe, data = data))
+
+> legend("topleft", legend = c("Practitioners (SOC 29)", 
++     "Support (SOC 31)"), col = c("blue", "red"), pch = 19)
+
+> dev.off()
+null device 
+          1 
+
+> cor(data$aioe, data$wage_k)
+[1] 0.3897074
+
+> cor(data$aioe[data$support == 0], data$wage_k[data$support == 
++     0])
+[1] 0.2836637
+
+> cor(data$aioe[data$support == 1], data$wage_k[data$support == 
++     1])
+[1] -0.05392889
+
+> cor(data[, c("wage_k", "aioe", "support", "edu_years", 
++     "log_emp")])
+              wage_k       aioe    support  edu_years    log_emp
+wage_k     1.0000000  0.3897074 -0.4326313  0.7773377 -0.3355926
+aioe       0.3897074  1.0000000 -0.4776475  0.5069156 -0.1797789
+support   -0.4326313 -0.4776475  1.0000000 -0.5542956  0.1515368
+edu_years  0.7773377  0.5069156 -0.5542956  1.0000000 -0.2907283
+log_emp   -0.3355926 -0.1797789  0.1515368 -0.2907283  1.0000000
+
+> cor.test(data$aioe, data$edu_years)
+
+	Pearson's product-moment correlation
+
+data:  data$aioe and data$edu_years
+t = 4.7046, df = 64, p-value = 1.403e-05
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.3019262 0.6671016
+sample estimates:
+      cor 
+0.5069156 
+
+
+> cor.test(data$edu_years, data$wage_k)
+
+	Pearson's product-moment correlation
+
+data:  data$edu_years and data$wage_k
+t = 9.8853, df = 64, p-value = 1.658e-14
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.6593572 0.8579540
+sample estimates:
+      cor 
+0.7773377 
+
+
+> cor.test(data$aioe, data$wage_k)
+
+	Pearson's product-moment correlation
+
+data:  data$aioe and data$wage_k
+t = 3.3853, df = 64, p-value = 0.001219
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1630542 0.5772891
+sample estimates:
+      cor 
+0.3897074 
+
+
+> cor.test(data$aioe[data$support == 0], data$wage_k[data$support == 
++     0])
+
+	Pearson's product-moment correlation
+
+data:  data$aioe[data$support == 0] and data$wage_k[data$support == 0]
+t = 2.0495, df = 48, p-value = 0.0459
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.005771733 0.520883938
+sample estimates:
+      cor 
+0.2836637 
+
+
+> cor(data$aioe, data$log_emp)
+[1] -0.1797789
+
+> cor.test(data$aioe, data$log_emp)
+
+	Pearson's product-moment correlation
+
+data:  data$aioe and data$log_emp
+t = -1.4621, df = 64, p-value = 0.1486
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.40422298  0.06508591
+sample estimates:
+       cor 
+-0.1797789 
+
+
+> cor(data$aioe, data$wage_k, method = "spearman")
+[1] 0.5059806
+
+> model1 = lm(wage_k ~ aioe, data = data)
+
+> coef(model1)
+(Intercept)        aioe 
+  108.92754    50.40106 
+
+> summary(model1)
+
+Call:
+lm(formula = wage_k ~ aioe, data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-120.77  -45.68  -17.53   17.88  249.61 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  108.928      9.204  11.835  < 2e-16 ***
+aioe          50.401     14.888   3.385  0.00122 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 74.74 on 64 degrees of freedom
+Multiple R-squared:  0.1519,	Adjusted R-squared:  0.1386 
+F-statistic: 11.46 on 1 and 64 DF,  p-value: 0.001219
+
+
+> confint(model1)
+               2.5 %    97.5 %
+(Intercept) 90.54141 127.31367
+aioe        20.65849  80.14363
+
+> anova(model1)
+Analysis of Variance Table
+
+Response: wage_k
+          Df Sum Sq Mean Sq F value   Pr(>F)   
+aioe       1  64021   64021   11.46 0.001219 **
+Residuals 64 357525    5586                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> qf(0.95, 1, n - 2)
+[1] 3.990924
+
+> model2 = lm(wage_k ~ aioe + support, data = data)
+
+> coef(model2)
+(Intercept)        aioe     support 
+  123.69815    30.67363   -59.55411 
+
+> summary(model2)
+
+Call:
+lm(formula = wage_k ~ aioe + support, data = data)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-87.76 -46.53 -15.14  15.76 230.12 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   123.70      10.58  11.693   <2e-16 ***
+aioe           30.67      16.27   1.885   0.0640 .  
+support       -59.55      23.46  -2.539   0.0136 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 71.75 on 63 degrees of freedom
+Multiple R-squared:  0.2306,	Adjusted R-squared:  0.2062 
+F-statistic:  9.44 on 2 and 63 DF,  p-value: 0.0002594
+
+
+> confint(model2)
+                  2.5 %    97.5 %
+(Intercept)  102.557940 144.83835
+aioe          -1.836056  63.18331
+support     -106.431268 -12.67695
+
+> anova(model2)
+Analysis of Variance Table
+
+Response: wage_k
+          Df Sum Sq Mean Sq F value    Pr(>F)    
+aioe       1  64021   64021 12.4354 0.0007917 ***
+support    1  33182   33182  6.4453 0.0136077 *  
+Residuals 63 324343    5148                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> model3 = lm(wage_k ~ aioe + support + (aioe:support), 
++     data = data)
+
+> coef(model3)
+ (Intercept)         aioe      support aioe:support 
+   120.95796     45.57730    -72.73765    -46.44322 
+
+> summary(model3)
+
+Call:
+lm(formula = wage_k ~ aioe + support + (aioe:support), data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-105.029  -40.158   -7.779   12.711  236.425 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    120.96      10.71  11.295  < 2e-16 ***
+aioe            45.58      19.62   2.323  0.02346 *  
+support        -72.74      25.30  -2.875  0.00553 ** 
+aioe:support   -46.44      34.63  -1.341  0.18478    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 71.3 on 62 degrees of freedom
+Multiple R-squared:  0.2523,	Adjusted R-squared:  0.2161 
+F-statistic: 6.973 on 3 and 62 DF,  p-value: 0.0004065
+
+
+> confint(model3)
+                  2.5 %    97.5 %
+(Intercept)    99.55061 142.36531
+aioe            6.36268  84.79191
+support      -123.30910 -22.16620
+aioe:support -115.66815  22.78171
+
+> anova(model3)
+Analysis of Variance Table
+
+Response: wage_k
+             Df Sum Sq Mean Sq F value    Pr(>F)    
+aioe          1  64021   64021 12.5930 0.0007448 ***
+support       1  33182   33182  6.5270 0.0130943 *  
+aioe:support  1   9144    9144  1.7986 0.1847752    
+Residuals    62 315199    5084                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> model4 = lm(wage_k ~ aioe + support + edu_years, data = data)
+
+> coef(model4)
+ (Intercept)         aioe      support    edu_years 
+-202.7112198   -0.9100937   -0.8453561   19.9409574 
+
+> summary(model4)
+
+Call:
+lm(formula = wage_k ~ aioe + support + edu_years, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-105.762  -19.809    0.593   16.591  164.676 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -202.7112    43.3370  -4.678 1.62e-05 ***
+aioe          -0.9101    12.4638  -0.073    0.942    
+support       -0.8454    18.6128  -0.045    0.964    
+edu_years     19.9410     2.6060   7.652 1.59e-10 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 51.87 on 62 degrees of freedom
+Multiple R-squared:  0.6043,	Adjusted R-squared:  0.5851 
+F-statistic: 31.56 on 3 and 62 DF,  p-value: 1.648e-12
+
+
+> confint(model4)
+                 2.5 %     97.5 %
+(Intercept) -289.34066 -116.08178
+aioe         -25.82480   24.00461
+support      -38.05189   36.36118
+edu_years     14.73166   25.15026
+
+> anova(model4)
+Analysis of Variance Table
+
+Response: wage_k
+          Df Sum Sq Mean Sq F value    Pr(>F)    
+aioe       1  64021   64021  23.796 7.817e-06 ***
+support    1  33182   33182  12.333 0.0008361 ***
+edu_years  1 157534  157534  58.553 1.591e-10 ***
+Residuals 62 166809    2690                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> cor(data[, c("aioe", "support", "edu_years")])
+                aioe    support  edu_years
+aioe       1.0000000 -0.4776475  0.5069156
+support   -0.4776475  1.0000000 -0.5542956
+edu_years  0.5069156 -0.5542956  1.0000000
+
+> vif_aioe = 1/(1 - summary(lm(aioe ~ support + edu_years, 
++     data = data))$r.squared)
+
+> vif_support = 1/(1 - summary(lm(support ~ aioe + edu_years, 
++     data = data))$r.squared)
+
+> vif_edu = 1/(1 - summary(lm(edu_years ~ aioe + support, 
++     data = data))$r.squared)
+
+> c(aioe = vif_aioe, support = vif_support, edu_years = vif_edu)
+     aioe   support edu_years 
+ 1.455170  1.560786  1.621316 
+
+> se_aioe = summary(model4)$coefficients["aioe", "Std. Error"]
+
+> df_model4 = model4$df.residual
+
+> se_aioe
+[1] 12.46376
+
+> df_model4
+[1] 62
+
+> mde_aioe = (qt(0.975, df_model4) + qt(0.8, df_model4)) * 
++     se_aioe
+
+> mde_aioe
+[1] 35.47721
+
+> anova(model1, model2)
+Analysis of Variance Table
+
+Model 1: wage_k ~ aioe
+Model 2: wage_k ~ aioe + support
+  Res.Df    RSS Df Sum of Sq      F  Pr(>F)  
+1     64 357525                              
+2     63 324343  1     33182 6.4453 0.01361 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> qf(0.95, 1, n - 2 - 1)
+[1] 3.993365
+
+> anova(model2, model3)
+Analysis of Variance Table
+
+Model 1: wage_k ~ aioe + support
+Model 2: wage_k ~ aioe + support + (aioe:support)
+  Res.Df    RSS Df Sum of Sq      F Pr(>F)
+1     63 324343                           
+2     62 315199  1    9143.8 1.7986 0.1848
+
+> qf(0.95, 1, n - 3 - 1)
+[1] 3.995887
+
+> anova(model2, model4)
+Analysis of Variance Table
+
+Model 1: wage_k ~ aioe + support
+Model 2: wage_k ~ aioe + support + edu_years
+  Res.Df    RSS Df Sum of Sq      F    Pr(>F)    
+1     63 324343                                  
+2     62 166809  1    157534 58.553 1.591e-10 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> qf(0.95, 1, n - 3 - 1)
+[1] 3.995887
+
+> AIC(model1)
+[1] 760.7221
+
+> AIC(model2)
+[1] 756.2935
+
+> AIC(model3)
+[1] 756.4061
+
+> AIC(model4)
+[1] 714.4066
+
+> BIC(model1)
+[1] 767.2911
+
+> BIC(model2)
+[1] 765.0521
+
+> BIC(model3)
+[1] 767.3543
+
+> BIC(model4)
+[1] 725.3549
+
+> shapiro.test(residuals(model2))
+
+	Shapiro-Wilk normality test
+
+data:  residuals(model2)
+W = 0.86296, p-value = 3.116e-06
+
+
+> bptest(model2)
+
+	studentized Breusch-Pagan test
+
+data:  model2
+BP = 4.5222, df = 2, p-value = 0.1042
+
+
+> mean(residuals(model4))
+[1] 2.286812e-15
+
+> shapiro.test(residuals(model4))
+
+	Shapiro-Wilk normality test
+
+data:  residuals(model4)
+W = 0.94121, p-value = 0.003637
+
+
+> bptest(model4)
+
+	studentized Breusch-Pagan test
+
+data:  model4
+BP = 23.583, df = 3, p-value = 3.052e-05
+
+
+> png("figures/fig6_diagnostics_model4.png", width = 1000, 
++     height = 500)
+
+> par(mfrow = c(1, 2))
+
+> plot(fitted(model4), residuals(model4), main = "Model 4: residuals vs. fitted values", 
++     xlab = "Fitted wage (thousands of US dollars)", ylab = "Residuals")
+
+> abline(h = 0, col = "red")
+
+> qqnorm(residuals(model4), main = "Model 4: normal QQ plot of residuals")
+
+> qqline(residuals(model4))
+
+> par(mfrow = c(1, 1))
+
+> dev.off()
+null device 
+          1 
+
+> data$title[which.max(residuals(model4))]
+[1] "Anesthesiologists"
+
+> data$title[which.min(residuals(model4))]
+[1] "Chiropractors"
+
+> hii = hatvalues(model4)
+
+> sum(hii)
+[1] 4
+
+> p = 3
+
+> threshold = 2 * ((p + 1)/n)
+
+> high_leverage_indices = which(hii > threshold)
+
+> data$title[high_leverage_indices]
+[1] "Orderlies"                 "Medical Transcriptionists"
+
+> internally_studentized_residuals = rstandard(model4)
+
+> internal_suspected_points = which(abs(internally_studentized_residuals) > 
++     2)
+
+> data$title[internal_suspected_points]
+[1] "Chiropractors"                   "Oral and Maxillofacial Surgeons"
+[3] "Anesthesiologists"              
+
+> externally_studentized_residuals = rstudent(model4)
+
+> external_suspected_points = which(abs(externally_studentized_residuals) > 
++     2)
+
+> data$title[external_suspected_points]
+[1] "Chiropractors"                   "Oral and Maxillofacial Surgeons"
+[3] "Anesthesiologists"              
+
+> cooks_distance = cooks.distance(model4)
+
+> influential = which(cooks_distance > 4/n)
+
+> data$title[influential]
+[1] "Chiropractors"                   "Oral and Maxillofacial Surgeons"
+[3] "Physical Therapists"             "Anesthesiologists"              
+
+> cooks_distance[influential]
+         1          3         12         24 
+0.07904025 0.16895741 0.07254790 0.13023082 
+
+> data_no_influential = data[-influential, ]
+
+> nrow(data_no_influential)
+[1] 62
+
+> model4_robust = lm(wage_k ~ aioe + support + edu_years, 
++     data = data_no_influential)
+
+> summary(model4_robust)
+
+Call:
+lm(formula = wage_k ~ aioe + support + edu_years, data = data_no_influential)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-91.355 -14.164   0.697  14.027  96.695 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -186.987     36.513  -5.121 3.62e-06 ***
+aioe          -0.422     10.340  -0.041    0.968    
+support       -2.139     14.675  -0.146    0.885    
+edu_years     18.817      2.252   8.357 1.55e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 40.87 on 58 degrees of freedom
+Multiple R-squared:  0.6757,	Adjusted R-squared:  0.659 
+F-statistic: 40.29 on 3 and 58 DF,  p-value: 3.341e-14
+
+
+> confint(model4_robust)
+                 2.5 %     97.5 %
+(Intercept) -260.07542 -113.89793
+aioe         -21.11911   20.27507
+support      -31.51355   27.23547
+edu_years     14.31040   23.32447
+
+> data$log_wage = log(data$mean_wage)
+
+> model2_log = lm(log_wage ~ aioe + support, data = data)
+
+> summary(model2_log)
+
+Call:
+lm(formula = log_wage ~ aioe + support, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.90447 -0.32820 -0.05339  0.27249  1.26664 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 11.54768    0.07501 153.949  < 2e-16 ***
+aioe         0.24567    0.11535   2.130 0.037105 *  
+support     -0.65013    0.16633  -3.909 0.000229 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.5088 on 63 degrees of freedom
+Multiple R-squared:  0.3635,	Adjusted R-squared:  0.3433 
+F-statistic: 17.99 on 2 and 63 DF,  p-value: 6.614e-07
+
+
+> confint(model2_log)
+                  2.5 %     97.5 %
+(Intercept) 11.39778630 11.6975768
+aioe         0.01515866  0.4761803
+support     -0.98251199 -0.3177443
+
+> shapiro.test(residuals(model2_log))
+
+	Shapiro-Wilk normality test
+
+data:  residuals(model2_log)
+W = 0.97338, p-value = 0.1667
+
+
+> bptest(model2_log)
+
+	studentized Breusch-Pagan test
+
+data:  model2_log
+BP = 6.5256, df = 2, p-value = 0.03828
+
+
+> (exp(coef(model2_log)[2]) - 1) * 100
+   aioe 
+27.8477 
+
+> model4_log = lm(log_wage ~ aioe + support + edu_years, 
++     data = data)
+
+> summary(model4_log)
+
+Call:
+lm(formula = log_wage ~ aioe + support + edu_years, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.70135 -0.24010  0.02184  0.21946  0.68141 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  8.993084   0.273777  32.848  < 2e-16 ***
+aioe        -0.001516   0.078739  -0.019    0.985    
+support     -0.190652   0.117585  -1.621    0.110    
+edu_years    0.156065   0.016463   9.480 1.13e-13 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.3277 on 62 degrees of freedom
+Multiple R-squared:  0.7401,	Adjusted R-squared:  0.7276 
+F-statistic: 58.86 on 3 and 62 DF,  p-value: < 2.2e-16
+
+
+> confint(model4_log)
+                 2.5 %     97.5 %
+(Intercept)  8.4458111 9.54035741
+aioe        -0.1589123 0.15588020
+support     -0.4257010 0.04439641
+edu_years    0.1231559 0.18897436
+
+> shapiro.test(residuals(model4_log))
+
+	Shapiro-Wilk normality test
+
+data:  residuals(model4_log)
+W = 0.98772, p-value = 0.7612
+
+
+> bptest(model4_log)
+
+	studentized Breusch-Pagan test
+
+data:  model4_log
+BP = 19.985, df = 3, p-value = 0.000171
+
+
+> (exp(coef(model4_log)[4]) - 1) * 100
+edu_years 
+ 16.89023 
+
+> model4_wls = lm(wage_k ~ aioe + support + edu_years, 
++     data = data, weights = 1/fitted(model4)^2)
+
+> summary(model4_wls)
+
+Call:
+lm(formula = wage_k ~ aioe + support + edu_years, data = data, 
+    weights = 1/fitted(model4)^2)
+
+Weighted Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.54090 -0.24009 -0.03403  0.19093  0.92528 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -144.90557   24.58929  -5.893 1.69e-07 ***
+aioe          -0.01075    5.24948  -0.002    0.998    
+support       -8.90532    6.57976  -1.353    0.181    
+edu_years     16.21105    1.77105   9.153 4.06e-13 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.3342 on 62 degrees of freedom
+Multiple R-squared:  0.6603,	Adjusted R-squared:  0.6439 
+F-statistic: 40.17 on 3 and 62 DF,  p-value: 1.516e-14
+
+
+> bptest(model4_wls)
+
+	studentized Breusch-Pagan test
+
+data:  model4_wls
+BP = 0.00067686, df = 3, p-value = 1
+
+
+> model_emp1 = lm(log_emp ~ aioe, data = data)
+
+> summary(model_emp1)
+
+Call:
+lm(formula = log_emp ~ aioe, data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.3390 -0.8366  0.0363  0.9218  4.0910 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  11.0406     0.1812  60.938   <2e-16 ***
+aioe         -0.4285     0.2931  -1.462    0.149    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.471 on 64 degrees of freedom
+Multiple R-squared:  0.03232,	Adjusted R-squared:  0.0172 
+F-statistic: 2.138 on 1 and 64 DF,  p-value: 0.1486
+
+
+> confint(model_emp1)
+                2.5 %     97.5 %
+(Intercept) 10.678640 11.4025299
+aioe        -1.014012  0.1569991
+
+> model_emp2 = lm(log_emp ~ aioe + support, data = data)
+
+> summary(model_emp2)
+
+Call:
+lm(formula = log_emp ~ aioe + support, data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.2513 -0.8756  0.0193  0.9503  4.1413 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  10.9681     0.2180  50.309   <2e-16 ***
+aioe         -0.3316     0.3353  -0.989    0.326    
+support       0.2924     0.4834   0.605    0.547    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.479 on 63 degrees of freedom
+Multiple R-squared:  0.03791,	Adjusted R-squared:  0.007364 
+F-statistic: 1.241 on 2 and 63 DF,  p-value: 0.296
+
+
+> confint(model_emp2)
+                 2.5 %     97.5 %
+(Intercept) 10.5323970 11.4037324
+aioe        -1.0016246  0.3383261
+support     -0.6736711  1.2584636
+
+> anova(model_emp1, model_emp2)
+Analysis of Variance Table
+
+Model 1: log_emp ~ aioe
+Model 2: log_emp ~ aioe + support
+  Res.Df    RSS Df Sum of Sq      F Pr(>F)
+1     64 138.55                           
+2     63 137.75  1   0.79988 0.3658 0.5475
+
+> shapiro.test(residuals(model_emp2))
+
+	Shapiro-Wilk normality test
+
+data:  residuals(model_emp2)
+W = 0.99263, p-value = 0.9652
+
+
+> bptest(model_emp2)
+
+	studentized Breusch-Pagan test
+
+data:  model_emp2
+BP = 0.36998, df = 2, p-value = 0.8311
+
+
+> model_emp3 = lm(log_emp ~ aioe + support + edu_years, 
++     data = data)
+
+> summary(model_emp3)
+
+Call:
+lm(formula = log_emp ~ aioe + support + edu_years, data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.7376 -0.8866  0.1010  0.8396  4.0443 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 13.13622    1.21354  10.825 6.39e-16 ***
+aioe        -0.12186    0.34902  -0.349   0.7282    
+support     -0.09757    0.52120  -0.187   0.8521    
+edu_years   -0.13246    0.07297  -1.815   0.0743 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.452 on 62 degrees of freedom
+Multiple R-squared:  0.08645,	Adjusted R-squared:  0.04225 
+F-statistic: 1.956 on 3 and 62 DF,  p-value: 0.1299
+
+
+> confint(model_emp3)
+                 2.5 %      97.5 %
+(Intercept) 10.7103821 15.56205165
+aioe        -0.8195289  0.57581583
+support     -1.1394460  0.94430063
+edu_years   -0.2783295  0.01341657
+
+> anova(model_emp2, model_emp3)
+Analysis of Variance Table
+
+Model 1: log_emp ~ aioe + support
+Model 2: log_emp ~ aioe + support + edu_years
+  Res.Df    RSS Df Sum of Sq      F  Pr(>F)  
+1     63 137.75                              
+2     62 130.80  1    6.9507 3.2947 0.07434 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> (exp(coef(model_emp2)[2]) - 1) * 100
+    aioe 
+-28.2261 
+
+> model_aov = aov(wage_k ~ group, data = data)
+
+> summary(model_aov)
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+group        1  78901   78901   14.74 0.000286 ***
+Residuals   64 342646    5354                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> bartlett.test(wage_k ~ group, data = data)
+
+	Bartlett test of homogeneity of variances
+
+data:  wage_k by group
+Bartlett's K-squared = 44.729, df = 1, p-value = 2.263e-11
+
+
+> pred_baseline = rep(0, n)
+
+> pred_model1 = rep(0, n)
+
+> pred_model2 = rep(0, n)
+
+> pred_model3 = rep(0, n)
+
+> pred_model4 = rep(0, n)
+
+> pred_education = rep(0, n)
+
+> pred_emp_baseline = rep(0, n)
+
+> pred_emp_model2 = rep(0, n)
+
+> pred_emp_model3 = rep(0, n)
+
+> for (i in 1:n) {
++     train = data[-i, ]
++     test = data[i, ]
++     pred_baseline[i] = mean(train$wage_k)
++     pred_model1[i] = predict(lm(wage_k ~ aioe, data = train), 
++         newdata = test)
++     pred_model2[i] = predict(lm(wage_k ~ aioe + support, data = train), 
++         newdata = test)
++     pred_model3[i] = predict(lm(wage_k ~ aioe + support + (aioe:support), 
++         data = train), newdata = test)
++     pred_model4[i] = predict(lm(wage_k ~ aioe + support + edu_years, 
++         data = train), newdata = test)
++     pred_education[i] = predict(lm(wage_k ~ support + edu_years, 
++         data = train), newdata = test)
++     pred_emp_baseline[i] = mean(train$log_emp)
++     pred_emp_model2[i] = predict(lm(log_emp ~ aioe + support, 
++         data = train), newdata = test)
++     pred_emp_model3[i] = predict(lm(log_emp ~ aioe + support + 
++         edu_years, data = train), newdata = test)
++ }
+
+> RMSE_baseline = sqrt(mean((data$wage_k - pred_baseline)^2))
+
+> RMSE_model1 = sqrt(mean((data$wage_k - pred_model1)^2))
+
+> RMSE_model2 = sqrt(mean((data$wage_k - pred_model2)^2))
+
+> RMSE_model3 = sqrt(mean((data$wage_k - pred_model3)^2))
+
+> MAE_baseline = mean(abs(data$wage_k - pred_baseline))
+
+> MAE_model1 = mean(abs(data$wage_k - pred_model1))
+
+> MAE_model2 = mean(abs(data$wage_k - pred_model2))
+
+> MAE_model3 = mean(abs(data$wage_k - pred_model3))
+
+> RMSE_model4 = sqrt(mean((data$wage_k - pred_model4)^2))
+
+> RMSE_education = sqrt(mean((data$wage_k - pred_education)^2))
+
+> MAE_model4 = mean(abs(data$wage_k - pred_model4))
+
+> MAE_education = mean(abs(data$wage_k - pred_education))
+
+> cv_results = data.frame(model = c("Baseline (mean wage)", 
++     "Model 1: AIOE", "Model 2: AIOE + support", "Model 3: AIOE * support", 
++     "Model 4: AIOE + support + education", "Benchmark: support + education (no AIOE)"), 
++     RMSE = c(RMSE_baseline, RMSE_model1, RMSE_model2, RMSE_model3, 
++         RMSE_model4, RMSE_education), MAE = c(MAE_baseline, MAE_model1, 
++         MAE_model2, MAE_model3, MAE_model4, MAE_education))
+
+> cv_results
+                                     model     RMSE      MAE
+1                     Baseline (mean wage) 81.14864 61.66924
+2                            Model 1: AIOE 75.78122 54.82089
+3                  Model 2: AIOE + support 72.72479 52.63708
+4                  Model 3: AIOE * support 72.08437 49.53231
+5      Model 4: AIOE + support + education 53.26026 37.39474
+6 Benchmark: support + education (no AIOE) 52.38246 36.79670
+
+> RMSE_emp_baseline = sqrt(mean((data$log_emp - pred_emp_baseline)^2))
+
+> RMSE_emp_model2 = sqrt(mean((data$log_emp - pred_emp_model2)^2))
+
+> RMSE_emp_model3 = sqrt(mean((data$log_emp - pred_emp_model3)^2))
+
+> RMSE_emp_baseline
+[1] 1.495542
+
+> RMSE_emp_model2
+[1] 1.506821
+
+> RMSE_emp_model3
+[1] 1.494013
+
+> png("figures/fig7_cross_validation_errors.png", width = 900, 
++     height = 600)
+
+> barplot(cv_results$RMSE, names.arg = c("Baseline", 
++     "Model 1", "Model 2", "Model 3", "Model 4", "No AIOE"), main = "Leave-one-out cross-validation error (66 occupations)", 
++     xlab = "Model", ylab = "RMSE (thousands of US dollars)")
+
+> dev.off()
+null device 
+          1 
+
+> cv_results$RMSE_log_employment = c(RMSE_emp_baseline, 
++     NA, RMSE_emp_model2, NA, RMSE_emp_model3, NA)
+
+> write.csv(cv_results, "output/table_cross_validation.csv", 
++     row.names = FALSE)
+
+> write.csv(round(cor(data[, c("wage_k", "aioe", "support", 
++     "edu_years", "log_emp")]), 3), "output/table_correlation.csv")
+
+> write.csv(data.frame(education = names(n_edu), n = n_edu, 
++     mean_wage_k = mean_wage_edu, mean_aioe = mean_aioe_edu, employment = employment_edu), 
++     "output/table_descriptive_education.csv", row.names = FALSE)
+
+> write.csv(data.frame(group = names(mean_wage_group), 
++     n = n_group, mean_wage_k = mean_wage_group, median_wage_k = median_wage_group, 
++     sd_wage_k = sd_wage_group, mean_aioe = mean_aioe_group, sd_aioe = sd_aioe_group, 
++     employment = employment_group), "output/table_descriptive_group.csv", 
++     row.names = FALSE)
